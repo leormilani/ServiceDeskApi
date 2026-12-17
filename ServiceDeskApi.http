@@ -1,0 +1,24 @@
+@ServiceDeskApi_HostAddress = http://localhost:5159
+
+### Listar chamados
+GET {{ServiceDeskApi_HostAddress}}/api/chamados
+
+### Criar um chamado
+POST {{ServiceDeskApi_HostAddress}}/api/chamados
+Content-Type: application/json
+
+{
+  "clienteNome": "Clínica Exemplo",
+  "titulo": "Falha ao emitir relatório",
+  "descricao": "O relatório em PDF não carrega após filtrar por data.",
+  "prioridade": "Alta"
+}
+
+### Atualizar status para Resolvido (com solução)
+PATCH {{ServiceDeskApi_HostAddress}}/api/chamados/COLE-O-ID-AQUI/status
+Content-Type: application/json
+
+{
+  "status": "Resolvido",
+  "solucao": "Corrigido o filtro de datas no serviço."
+}
