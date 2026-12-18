@@ -31,3 +31,15 @@ ServiceDesk/
 │   └── ServiceDeskApi.http
 └── ServiceDeskApi.Tests/
     └── ChamadoServiceTests.cs
+
+## Como executar
+
+### Pré-requisitos
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/)
+- Ferramenta `dotnet-ef` (opcional, para aplicar migrações manualmente): `dotnet tool install --global dotnet-ef`
+
+### Executar os testes
+
+```powershell
+dotnet test ServiceDesk.slnx
