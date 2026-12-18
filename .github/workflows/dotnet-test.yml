@@ -1,0 +1,29 @@
+name: .NET Tests
+
+on:
+  push:
+    branches: [ "main", "principal" ]
+  pull_request:
+    branches: [ "main", "principal" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restaurar dependências
+        run: dotnet restore ServiceDesk.slnx
+
+      - name: Compilar solução
+        run: dotnet build ServiceDesk.slnx --no-restore --configuration Release
+
+      - name: Executar testes
+        run: dotnet test ServiceDesk.slnx --no-build --configuration Release --verbosity normal
