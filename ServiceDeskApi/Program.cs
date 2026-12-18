@@ -20,11 +20,21 @@ builder.Services.AddDbContext<ServiceDeskDbContext>(options =>
 
 builder.Services.AddScoped<IChamadoService, ChamadoService>();
 
+builder.Services.AddProblemDetails();
+
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
+
+app.UseStatusCodePages();
 
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+if (app.Environment.IsDevelopment()) { app.MapOpenApi(); }
 
 app.MapControllers();
 

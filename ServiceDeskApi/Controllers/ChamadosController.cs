@@ -17,13 +17,18 @@ public class ChamadosController : ControllerBase
     }
 
     // GET /api/chamados?status=Aberto&prioridade=Alta
-    [HttpGet]
-    public ActionResult<IEnumerable<ChamadoResponseDto>> Listar(
-        [FromQuery] StatusChamado? status,
-        [FromQuery] PrioridadeChamado? prioridade)
-    {
-        var chamados = _service.Listar(status, prioridade);
-        return Ok(chamados);
+   // GET /api/chamados
+[HttpGet]
+public ActionResult<PagedResultDto<ChamadoResponseDto>> Listar(
+    [FromQuery] StatusChamado? status,
+    [FromQuery] PrioridadeChamado? prioridade,
+    [FromQuery] string? q,
+    [FromQuery] int page = 1,
+    [FromQuery] int pageSize = 10)
+{
+    var resultado = _service.Listar(status, prioridade, q, page, pageSize);
+    return Ok(resultado);
+
     }
 
     // GET /api/chamados/{id}

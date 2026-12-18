@@ -11,4 +11,5 @@ public class Chamado
     public string? Solucao { get; set; }
     public DateTime CriadoEm { get; set; } = DateTime.UtcNow;
     public DateTime? AtualizadoEm { get; set; }
+    public List<ComentarioChamado> Comentarios { get; set; } = new();
 }

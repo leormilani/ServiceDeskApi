@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ServiceDeskApi.Tests/ServiceDeskApi.Tests.csproj" />
+  <Project Path="ServiceDeskApi/ServiceDeskApi.csproj" />
+</Solution>

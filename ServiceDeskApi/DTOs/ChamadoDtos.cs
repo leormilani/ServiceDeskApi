@@ -41,3 +41,11 @@ public class ChamadoResponseDto
     public DateTime CriadoEm { get; set; }
     public DateTime? AtualizadoEm { get; set; }
 }
+public class PagedResultDto<T>
+{
+    public IEnumerable<T> Items { get; set; } = Enumerable.Empty<T>();
+    public int Page { get; set; }
+    public int PageSize { get; set; }
+    public int TotalCount { get; set; }
+    public int TotalPages { get; set; }
+}
