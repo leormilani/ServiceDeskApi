@@ -2,7 +2,7 @@
 
 [![.NET Tests](https://github.com/leormilani/ServiceDeskApi/actions/workflows/dotnet-test.yml/badge.svg)](https://github.com/leormilani/ServiceDeskApi/actions/workflows/dotnet-test.yml)
 
-API REST para gestão de chamados técnicos e comentários, desenvolvida em **.NET 10**, **Entity Framework Core 10** e **SQLite**, organizada numa solução com testes automatizados em **xUnit**.
+API REST para gestão de chamados técnicos e comentários, desenvolvida em **.NET 10**, **Entity Framework Core 10** e **SQLite**, organizada em uma solução com testes automatizados em **xUnit**.
 
 ## Stack e recursos
 
@@ -10,7 +10,7 @@ API REST para gestão de chamados técnicos e comentários, desenvolvida em **.N
 - **EF Core 10 + SQLite** com migrações e relação em cascata para comentários de chamados
 - **Consulta e paginação** com filtros por estado, prioridade e pesquisa textual
 - **Tratamento global de erros** via `ProblemDetails`
-- **Documentação nativa OpenAPI** (`AddOpenApi()` / `MapOpenApi()` em ambiente de desenvolvimento)
+- **Documentação nativa OpenAPI** (`AddOpenApi()` / `MapOpenApi()`) em ambiente de desenvolvimento
 - **Testes automatizados com xUnit** usando SQLite em memória (`DataSource=:memory:`)
 
 ## Estrutura do repositório
@@ -31,15 +31,8 @@ ServiceDesk/
 │   └── ServiceDeskApi.http
 └── ServiceDeskApi.Tests/
     └── ChamadoServiceTests.cs
+```
 
-## Como executar
-
-### Pré-requisitos
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/)
-- Ferramenta `dotnet-ef` (opcional, para aplicar migrações manualmente): `dotnet tool install --global dotnet-ef`
-
-### Executar os testes
 ## Como executar
 
 ### Pré-requisitos
@@ -51,3 +44,12 @@ ServiceDesk/
 
 ```powershell
 dotnet test ServiceDesk.slnx
+```
+
+### Executar a API
+
+```powershell
+cd "API do ServiceDesk"
+dotnet ef database update
+dotnet run
+```
